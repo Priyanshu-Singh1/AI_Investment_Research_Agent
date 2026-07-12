@@ -1,0 +1,705 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* Page — soft lavender-white, like the reference's airy background. */
+  --bg-base: #EEEFF7;
+  --bg-surface: #FFFFFF;
+  --bg-recessed: rgba(27, 26, 46, 0.045);
+  --bg-lavender: #E7E4F6;
+  --bg-lavender-soft: #F1EFFA;
+
+  /* Ink navy — used for the primary pill buttons and contrast cards,
+     mirroring the dark navy blocks in the reference layout. */
+  --bg-navy: #1B1A2E;
+  --bg-navy-soft: #29283F;
+
+  --border-glass: rgba(27, 26, 46, 0.08);
+  --border-glass-bright: rgba(27, 26, 46, 0.15);
+
+  /* Periwinkle — the single accent color, used sparingly for links/active states. */
+  --color-primary: #6F6BC7;
+  --color-primary-hover: #5551AE;
+  --color-primary-glow: rgba(111, 107, 199, 0.12);
+
+  --color-success: #3E7A54;
+  --color-success-glow: rgba(62, 122, 84, 0.10);
+
+  --color-danger: #A6493D;
+  --color-danger-glow: rgba(166, 73, 61, 0.10);
+
+  --color-warning: #A67C2E;
+  --color-warning-glow: rgba(166, 124, 46, 0.10);
+
+  --text-main: #1B1A2E;
+  --text-muted: #5B5A72;
+  --text-dim: #8D8BA3;
+  --text-inverse: #F4F3FA;
+  --text-inverse-muted: rgba(244, 243, 250, 0.65);
+
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --shadow-sm: 0 2px 10px rgba(27, 26, 46, 0.06);
+  --shadow-md: 0 10px 28px rgba(27, 26, 46, 0.09);
+  --shadow-lg: 0 22px 48px rgba(27, 26, 46, 0.14);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(ellipse 900px 500px at 15% -5%, rgba(139, 135, 224, 0.14) 0%, transparent 60%),
+    radial-gradient(ellipse 800px 500px at 100% 10%, rgba(231, 228, 246, 0.9) 0%, transparent 55%);
+  background-attachment: fixed;
+  color: var(--text-main);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-glass-bright);
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-dim);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 6px var(--color-primary-glow); }
+  50% { box-shadow: 0 0 0 10px var(--color-primary-glow); }
+}
+
+.animate-fade {
+  animation: fadeIn var(--transition-normal) forwards;
+}
+
+.animate-slide {
+  animation: slideUp var(--transition-normal) forwards;
+}
+
+.animate-pulse-slow {
+  animation: pulse-soft 2s infinite ease-in-out;
+}
+
+/* Layout Utilities */
+.app-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-height: 100vh;
+}
+
+/* Panel — a soft white card with a generous radius and a quiet shadow,
+   the way the reference's content blocks sit on the lavender page. */
+.glass-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.glass-card:hover {
+  border-color: var(--border-glass-bright);
+}
+
+.glass-card-interactive:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-3px);
+  border-color: transparent;
+}
+
+/* Typography styles */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-main);
+}
+
+p {
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* Form controls */
+input, button, select {
+  font-family: inherit;
+}
+
+.input-glow {
+  background: var(--bg-base);
+  border: 1.5px solid var(--border-glass-bright);
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+  padding: 0.75rem 1rem;
+  transition: all var(--transition-fast);
+  outline: none;
+}
+
+.input-glow::placeholder {
+  color: var(--text-dim);
+}
+
+.input-glow:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-glow);
+  background: var(--bg-surface);
+}
+
+.btn-primary {
+  background: var(--bg-navy);
+  color: var(--text-inverse);
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 0.75rem 1.6rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+  background: var(--bg-navy-soft);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-main);
+  border: 1.5px solid var(--border-glass-bright);
+  border-radius: var(--radius-pill);
+  padding: 0.75rem 1.6rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-recessed);
+  border-color: var(--text-dim);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Radial Gauge / Semi-Circle Chart for Decision */
+.gauge-container {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin: 0 auto;
+}
+
+.gauge-svg {
+  transform: rotate(-90deg);
+}
+
+.gauge-bg {
+  fill: none;
+  stroke: var(--border-glass-bright);
+  stroke-width: 12;
+}
+
+.gauge-fill {
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.6s ease;
+}
+
+.gauge-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  font-family: var(--font-display);
+}
+
+.gauge-val {
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.gauge-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Tags and Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.badge-invest {
+  background: var(--color-success-glow);
+  color: var(--color-success);
+  border: 1px solid rgba(62, 122, 84, 0.25);
+}
+
+.badge-pass {
+  background: var(--color-danger-glow);
+  color: var(--color-danger);
+  border: 1px solid rgba(166, 73, 61, 0.25);
+}
+
+.badge-hold {
+  background: var(--color-warning-glow);
+  color: var(--color-warning);
+  border: 1px solid rgba(166, 124, 46, 0.25);
+}
+
+/* Verdict pill — the signature element. A bold, solid-filled rounded pill,
+   in the spirit of the reference's confident "Launch BETA" pill button. */
+.verdict-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+  padding: 0.6rem 1.5rem;
+  border-radius: var(--radius-pill);
+  color: var(--text-inverse);
+  box-shadow: var(--shadow-sm);
+}
+
+.verdict-pill-invest { background: var(--color-success); }
+.verdict-pill-pass { background: var(--color-danger); }
+.verdict-pill-hold { background: var(--color-warning); }
+
+/* Segmented pill tabs */
+.tab-list {
+  display: inline-flex;
+  gap: 2px;
+  background: var(--bg-recessed);
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.tab-trigger {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  padding: 0.55rem 1.1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: var(--radius-pill);
+  transition: all var(--transition-fast);
+}
+
+.tab-trigger:hover {
+  color: var(--text-main);
+}
+
+.tab-trigger.active {
+  color: var(--text-inverse);
+  background: var(--bg-navy);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Scrollable log listing — kept dark navy as an intentional contrast
+   moment, echoing the reference's dark cards set against the light page. */
+.logs-console {
+  background: var(--bg-navy);
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-inverse);
+  height: 250px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.log-entry {
+  display: flex;
+  gap: 0.5rem;
+  line-height: 1.4;
+  animation: fadeIn 0.15s ease-out;
+}
+
+.log-time {
+  color: var(--text-inverse-muted);
+  flex-shrink: 0;
+}
+
+.log-icon {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.log-msg {
+  word-break: break-all;
+  color: var(--text-inverse-muted);
+}
+
+.log-msg.highlight {
+  color: #7FCB93;
+  font-weight: 500;
+}
+
+/* Custom Grid Configurations */
+.main-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.report-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .report-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Table styling */
+.financial-table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-glass);
+}
+
+.financial-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.financial-table th {
+  background: var(--bg-recessed);
+  padding: 0.85rem 1rem;
+  font-weight: 700;
+  color: var(--text-main);
+  border-bottom: 1px solid var(--border-glass-bright);
+}
+
+.financial-table td {
+  padding: 0.85rem 1rem;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.financial-table tr:last-child td {
+  border-bottom: none;
+}
+
+.financial-table tr:hover td {
+  color: var(--text-main);
+  background: var(--bg-recessed);
+}
+
+.highlight-row {
+  font-weight: 600;
+  color: var(--text-main) !important;
+  background: var(--color-primary-glow);
+}
+
+/* Floating chat layout */
+.chat-widget {
+  display: flex;
+  flex-direction: column;
+  height: 380px;
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.chat-header {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-glass);
+  background: var(--bg-recessed);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.chat-bubble {
+  max-width: 85%;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.chat-bubble-user {
+  background: var(--bg-navy);
+  color: var(--text-inverse);
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+
+.chat-bubble-agent {
+  background: var(--bg-recessed);
+  color: var(--text-main);
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+  border: 1px solid var(--border-glass);
+}
+
+.chat-input-form {
+  padding: 0.75rem;
+  border-top: 1px solid var(--border-glass);
+  display: flex;
+  gap: 0.5rem;
+  background: var(--bg-surface);
+}
+
+.chat-input {
+  flex: 1;
+  background: var(--bg-base);
+  border: 1px solid var(--border-glass-bright);
+  border-radius: var(--radius-pill);
+  color: var(--text-main);
+  padding: 0.5rem 0.9rem;
+  font-size: 0.875rem;
+  outline: none;
+}
+
+.chat-input:focus {
+  border-color: var(--color-primary);
+}
+
+.chat-send-btn {
+  background: var(--bg-navy);
+  border: none;
+  color: var(--text-inverse);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.chat-send-btn:hover {
+  background: var(--bg-navy-soft);
+}
+
+.chat-send-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Exhibit strip — the company photograph slideshow, presented as a clean,
+   brightly-lit figure the way the reference frames its 3D renders. */
+.exhibit-frame {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.exhibit-plate {
+  position: relative;
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 21 / 8;
+  background: var(--bg-lavender);
+  box-shadow: var(--shadow-md);
+}
+
+.exhibit-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.exhibit-plate-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 -50px 40px -30px rgba(27, 26, 46, 0.12);
+}
+
+.exhibit-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border-glass);
+  color: var(--text-main);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+}
+
+.exhibit-nav:hover {
+  background: var(--bg-surface);
+  border-color: var(--color-primary);
+  color: var(--color-primary-hover);
+}
+
+.exhibit-nav-prev { left: 0.75rem; }
+.exhibit-nav-next { right: 0.75rem; }
+
+.exhibit-caption {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  padding: 0 0.1rem;
+}
+
+.exhibit-fig-no {
+  font-family: var(--font-mono);
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.exhibit-caption-text {
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.exhibit-dots {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0 0.1rem;
+}
+
+.exhibit-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: none;
+  background: var(--border-glass-bright);
+  cursor: pointer;
+  padding: 0;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.exhibit-dot.active {
+  background: var(--bg-navy);
+  transform: scale(1.3);
+}
+
+/* Hero banner — the light lavender gradient panel used on the idle screen,
+   in the spirit of the reference's "Where Money Grows" hero. */
+.hero-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(ellipse 500px 320px at 20% 15%, rgba(255, 255, 255, 0.65) 0%, transparent 60%),
+    linear-gradient(160deg, #DCD9F5 0%, #C7C3EE 45%, #B6B1E8 100%);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
